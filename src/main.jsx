@@ -12,6 +12,7 @@ import Aboutus from './Aboutus.jsx';
 import Courses from './Courses.jsx';
 import Contactus from './Contactus.jsx';
 import CategoryProducts from './CategoryProducts.jsx';
+import Login from './features/users/Login.jsx';
 
 const router = createBrowserRouter([
   {
@@ -41,6 +42,11 @@ const router = createBrowserRouter([
   }
     ],
   },
+  {
+      path:"/login",
+      element:<Login></Login>
+      
+    }
   /* {
     path: "/home",
     element: <Home> </Home>,

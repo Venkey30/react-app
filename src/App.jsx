@@ -8,11 +8,27 @@ import Counter from './Counter';
 import {products} from './products.json';
 import {useEffect} from 'react';
 import Products from "./products";
-import { Outlet, Link} from 'react-router-dom';
+import { Outlet, Link, Navigate} from 'react-router-dom';
 import Categories from './Categories';
+import { useNavigate } from 'react-router-dom';
+
+
 
 
 function App() {
+  let navigate = useNavigate();
+  useEffect(()=>{
+    if(window.localStorage.getItem("token")){
+      navigate("/")
+    }
+    else{
+      navigate("/login");
+    }
+  },[]);
+  function logout(){
+    window.localStorage.clear();
+    navigate("/login");
+  }
   /* console.log("App Component Rendered");
 
   useEffect(()=>{
@@ -54,6 +70,9 @@ function App() {
             <li>
               <Link to="/contactus">Know More About Contact Us</Link>
             </li>
+            <li>
+              <button onClick= {()=>{logout()}} className="btn btn-danger btn-sm">Logout</button>
+            </li>
           </li>
         </ul>
       </div>
@@ -64,7 +83,6 @@ function App() {
         <div>
           <Outlet></Outlet>
         </div>
-
     </div>
     
   );
